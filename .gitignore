@@ -1,0 +1,5 @@
+node_modules/
+deps/
+_build/
+out/
+.elixir_ls/

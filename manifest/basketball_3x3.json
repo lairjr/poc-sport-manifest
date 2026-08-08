@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "sport_id": "basketball_3x3",
+    "manifest_version": "0.1.0-poc",
+    "runtime_min": "0.1.0-poc"
+  },
+  "recording": {
+    "entities": ["player", "team", "game"],
+    "clock": { "periods": 1, "period_seconds": 600 },
+    "roles": ["scorer"],
+    "operations": [
+      {
+        "key": "two-point-made",
+        "namespace": "game",
+        "owner_role": "scorer",
+        "target_entity": "player",
+        "payload_fields": [],
+        "counter_deltas": [{ "stat_key": "field_goals_made", "delta": 1 }],
+        "state_effects": []
+      },
+      {
+        "key": "two-point-missed",
+        "namespace": "game",
+        "owner_role": "scorer",
+        "target_entity": "player",
+        "payload_fields": [],
+        "counter_deltas": [{ "stat_key": "field_goals_missed", "delta": 1 }],
+        "state_effects": []
+      },
+      {
+        "key": "personal-foul",
+        "namespace": "game",
+        "owner_role": "scorer",
+        "target_entity": "player",
+        "payload_fields": [],
+        "counter_deltas": [{ "stat_key": "fouls_personal", "delta": 1 }],
+        "state_effects": ["check_disqualification_threshold"]
+      },
+      {
+        "key": "substitute-player",
+        "namespace": "game",
+        "owner_role": "scorer",
+        "target_entity": "player",
+        "payload_fields": [
+          { "name": "bench_player_id", "type": "string" },
+          { "name": "playing_player_id", "type": "string_or_null" }
+        ],
+        "counter_deltas": [],
+        "state_effects": ["update_on_court_state"]
+      }
+    ]
+  },
+  "aggregation": {
+    "player": [
+      { "key": "field_goals_made", "kind": "additive", "unit": "count" },
+      { "key": "field_goals_missed", "kind": "additive", "unit": "count" },
+      { "key": "fouls_personal", "kind": "additive", "unit": "count" },
+      {
+        "key": "field_goal_percentage",
+        "kind": "derived",
+        "formula": "ratio(field_goals_made, field_goals_made + field_goals_missed) * 100",
+        "unit": "percentage"
+      },
+      { "key": "plus_minus", "kind": "produced_by_runtime", "unit": "count" }
+    ]
+  }
+}

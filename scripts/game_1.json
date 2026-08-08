@@ -1,0 +1,26 @@
+{
+  "game_id": "game_1",
+  "lineups": {
+    "home": { "playing": ["home-1", "home-2", "home-3"], "bench": ["home-4"] },
+    "away": { "playing": ["away-1", "away-2", "away-3"], "bench": ["away-4"] }
+  },
+  "operations": [
+    { "key": "two-point-made", "team": "home", "player_id": "home-1", "clock": { "period": 1, "time": 580 } },
+    { "key": "two-point-missed", "team": "home", "player_id": "home-1", "clock": { "period": 1, "time": 560 } },
+    { "key": "two-point-made", "team": "away", "player_id": "away-1", "clock": { "period": 1, "time": 540 } },
+    { "key": "personal-foul", "team": "away", "player_id": "away-2", "clock": { "period": 1, "time": 520 } },
+    { "key": "two-point-made", "team": "home", "player_id": "home-1", "clock": { "period": 1, "time": 500 } },
+    { "key": "personal-foul", "team": "away", "player_id": "away-2", "clock": { "period": 1, "time": 490 } },
+    { "key": "two-point-made", "team": "home", "player_id": "home-2", "clock": { "period": 1, "time": 470 } },
+    { "key": "substitute-player", "team": "home", "payload": { "bench_player_id": "home-4", "playing_player_id": "home-2" }, "clock": { "period": 1, "time": 450 } },
+    { "key": "personal-foul", "team": "away", "player_id": "away-2", "clock": { "period": 1, "time": 430 } },
+    { "key": "two-point-missed", "team": "away", "player_id": "away-3", "clock": { "period": 1, "time": 410 } },
+    { "key": "personal-foul", "team": "away", "player_id": "away-2", "clock": { "period": 1, "time": 390 } },
+    { "key": "two-point-made", "team": "home", "player_id": "home-1", "clock": { "period": 1, "time": 370 } },
+    { "key": "personal-foul", "team": "away", "player_id": "away-2", "clock": { "period": 1, "time": 350 } },
+    { "key": "substitute-player", "team": "away", "payload": { "bench_player_id": "away-4", "playing_player_id": null }, "clock": { "period": 1, "time": 340 } },
+    { "key": "substitute-player", "team": "away", "payload": { "bench_player_id": "away-2", "playing_player_id": null }, "clock": { "period": 1, "time": 320 }, "expect": "rejected" },
+    { "key": "two-point-made", "team": "away", "player_id": "away-1", "clock": { "period": 1, "time": 300 } }
+  ],
+  "final_clock": { "period": 1, "time": 0 }
+}
